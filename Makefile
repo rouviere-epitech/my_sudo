@@ -1,0 +1,29 @@
+##
+## EPITECH PROJECT, 2025
+## Makefile
+## File description:
+## Create a makefile
+##
+
+SRC 	= 	lib/my/check_password.c \
+			lib/my/my_exec.c \
+			lib/my/flags.c \
+			lib/my/get_shadow.c \
+			lib/my/my_strlen.c
+
+OBJ		= 	$(SRC:.c=.o)
+
+CC 		=	epiclang -g3 -Wextra
+
+BIN		= 	my_sudo
+
+all:
+		$(CC) -o $(BIN) my_sudo.c -lcrypt $(SRC)
+
+clean:
+		rm -f $(OBJ)
+
+fclean:		clean
+		rm -f $(BIN)
+
+re: 		fclean all
