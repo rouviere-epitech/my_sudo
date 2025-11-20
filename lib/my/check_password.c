@@ -8,13 +8,16 @@
 
 int check_password(const char *password_hash)
 {
-    char *input = NULL;
     char *user_try = NULL;
+    char *buffer = NULL;
 
-    input = getpass("Enter your password: ");
-    user_try = crypt(input, password_hash);
-    if (strcmp(user_try, password_hash) == 0) {
+    printf("[my_sudo] password for root: ");
+    buffer = termios_hide_password(buffer);
+    if (buffer == NULL)
+        return 84;
+    buffer[my_strlen(buffer) - 1] = '\0';
+    user_try = crypt(buffer, password_hash);
+    if (strcmp(user_try, password_hash) == 0)
         return 1;
-    }
     return 0;
 }
