@@ -13,7 +13,7 @@ int flags(int argc, char *argv[]);
 char *open_shadow_file(void);
 int my_strlen(char const *str);
 char *termios_hide_password(char *buffer);
-int try_password(char *hash, char *argv[]);
+int try_password(char *argv[]);
     #include <stdio.h>
     #include <termios.h>
     #include <unistd.h>
