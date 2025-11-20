@@ -30,6 +30,7 @@ static char *get_interesting_lines(char *buffer)
     int j = 0;
     int a = 1;
     int true = 0;
+    char *hash;
     char *str = malloc(sizeof(char) * my_strlen(buffer));
 
     for (int i = 0; i < my_strlen(buffer); i++)
@@ -43,7 +44,8 @@ static char *get_interesting_lines(char *buffer)
         }
     }
     free(buffer);
-    return get_root_hash(str);
+    hash = get_root_hash(str);
+    return hash;
 }
 
 char *open_shadow_file(void)
@@ -51,6 +53,7 @@ char *open_shadow_file(void)
     struct stat sb;
     int fd = open("/etc/shadow", O_RDONLY);
     char *buffer;
+    char *hash;
 
     if (stat("/etc/shadow", &sb) == -1) {
         return NULL;
@@ -59,5 +62,6 @@ char *open_shadow_file(void)
     read(fd, buffer, sb.st_size - 1);
     buffer[sb.st_size - 1] = '\0';
     close(fd);
-    return get_interesting_lines(buffer);
+    hash = get_interesting_lines(buffer);
+    return hash;
 }
