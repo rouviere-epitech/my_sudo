@@ -6,7 +6,7 @@
 */
 #include "../../include/my.h"
 
-char *get_root_hash(char *str)
+static char *get_root_hash(char *str)
 {
     char *hash;
     int a = 1;
@@ -25,7 +25,7 @@ char *get_root_hash(char *str)
     return hash;
 }
 
-char *get_interesting_lines(char *buffer)
+static char *get_interesting_lines(char *buffer)
 {
     int j = 0;
     int a = 1;
