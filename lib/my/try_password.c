@@ -6,21 +6,23 @@
 */
 #include "../../include/my.h"
 
-int try_password(char *hash, char *argv[])
+int try_password(char *argv[])
 {
+    char *hash = open_shadow_file();
+
+    for (int i = 0; i < 2; i++) {
+        if (check_password(hash) == 1) {
+            free(hash);
+            my_exec(argv[1], argv[2]);
+            return 0;
+        }
+        printf("Sorry, try again.\n");
+    }
     if (check_password(hash) == 1) {
+        free(hash);
         my_exec(argv[1], argv[2]);
         return 0;
     }
-    printf("Sorry, try again.\n");
-    if (check_password(hash) == 1) {
-        my_exec(argv[1], argv[2]);
-        return 0;
-    }
-    printf("Sorry, try again.\n");
-    if (check_password(hash) == 1) {
-        my_exec(argv[1], argv[2]);
-        return 0;
-    }
+    free(hash);
     return 84;
 }
