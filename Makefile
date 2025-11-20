@@ -9,7 +9,9 @@ SRC 	= 	lib/my/check_password.c \
 			lib/my/my_exec.c \
 			lib/my/flags.c \
 			lib/my/get_shadow.c \
-			lib/my/my_strlen.c
+			lib/my/my_strlen.c \
+			lib/my/termios_hide_password.c \
+			lib/my/try_password.c
 
 OBJ		= 	$(SRC:.c=.o)
 
