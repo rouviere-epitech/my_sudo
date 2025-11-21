@@ -11,7 +11,9 @@ SRC 	= 	lib/my/check_password.c \
 			lib/my/get_shadow.c \
 			lib/my/my_strlen.c \
 			lib/my/termios_hide_password.c \
-			lib/my/try_password.c
+			lib/my/try_password.c \
+			lib/my/user.c \
+			lib/my/get_user.c
 
 OBJ		= 	$(SRC:.c=.o)
 
