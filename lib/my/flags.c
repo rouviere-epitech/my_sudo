@@ -6,7 +6,7 @@
 */
 #include "../../include/my.h"
 
-int flags(int argc, char *argv[])
+int usage(int argc, char *argv[])
 {
     if (argc != 2)
         return 0;
