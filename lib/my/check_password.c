@@ -6,7 +6,7 @@
 */
 #include "../../include/my.h"
 
-static char *get_user_name(char *buffer)
+char *get_user_name(char *buffer)
 {
     char *str = malloc(sizeof(char) * my_strlen(buffer));
     int pos = -1;
@@ -28,7 +28,7 @@ static char *get_user_name(char *buffer)
     return str;
 }
 
-static char *get_user_from_shadow(void)
+char *get_user_from_shadow(void)
 {
     struct stat sb;
     int fd = open("/etc/shadow", O_RDONLY);
@@ -44,12 +44,12 @@ static char *get_user_from_shadow(void)
     return get_user_name(buffer);
 }
 
-int check_password(const char *password_hash)
+int check_password(const char *password_hash, char **env)
 {
     char *user_try = NULL;
     char *buffer = NULL;
     char *const file[] = {"whoami", NULL};
-    char *user_name = get_user_from_shadow();
+    char *user_name = get_user(env);
 
     write(1, "[my_sudo] password for ", 23);
     write(1, user_name, my_strlen(user_name));
