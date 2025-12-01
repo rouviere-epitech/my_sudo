@@ -13,10 +13,6 @@ int main(int argc, char *argv[], char **env)
     if (usage(argc, argv) == 1)
         return 0;
     test = user(argc, argv, env);
-    if (test == 1)
-        return 0;
-    if (test == 2)
-        return 84;
     if (argc < 2)
         return 84;
     if (argc > 3)
