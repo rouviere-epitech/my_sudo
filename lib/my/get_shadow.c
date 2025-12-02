@@ -4,7 +4,7 @@
 ** File description:
 ** Task03 of day04
 */
-#include "../../include/my.h"
+#include "my.h"
 
 static char *get_root_hash(char *str)
 {
@@ -25,7 +25,7 @@ static char *get_root_hash(char *str)
     return hash;
 }
 
-static char *get_interesting_lines(char *buffer)
+static char *get_password_hash(char *buffer)
 {
     int j = 0;
     int a = 1;
@@ -62,6 +62,6 @@ char *open_shadow_file(void)
     read(fd, buffer, sb.st_size - 1);
     buffer[sb.st_size - 1] = '\0';
     close(fd);
-    hash = get_interesting_lines(buffer);
+    hash = get_password_hash(buffer);
     return hash;
 }
