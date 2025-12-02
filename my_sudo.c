@@ -6,19 +6,15 @@
 */
 #include "include/my.h"
 
-int main(int argc, char *argv[], char **env)
+int main(int argc, char *argv[], const char **env)
 {
-    int test = 0;
-
+    if (argc <= 1)
+        return 84;
     if (usage(argc, argv) == 1)
         return 0;
-    test = user(argc, argv, env);
-    if (argc < 2)
-        return 84;
-    if (argc > 3)
-        return 84;
+    if (user(argv, env) == 1)
+        return 0;
     if (try_password(argv, env) == 0)
         return 0;
-    write(1, "Permission denied\n", 19);
     return 84;
 }
