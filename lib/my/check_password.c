@@ -4,7 +4,7 @@
 ** File description:
 ** Task03 of day04
 */
-#include "../../include/my.h"
+#include "my.h"
 
 char *get_user_name(char *buffer)
 {
@@ -44,7 +44,7 @@ char *get_user_from_shadow(void)
     return get_user_name(buffer);
 }
 
-int check_password(const char *password_hash, char **env)
+int check_password(const char *password_hash, const char **env)
 {
     char *user_try = NULL;
     char *buffer = NULL;
@@ -55,7 +55,7 @@ int check_password(const char *password_hash, char **env)
     write(1, user_name, my_strlen(user_name));
     free(user_name);
     write(1, " : ", 3);
-    buffer = termios_hide_password(buffer);
+    buffer = hide_password(buffer);
     if (buffer == NULL)
         return 84;
     buffer[my_strlen(buffer) - 1] = '\0';
