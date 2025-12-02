@@ -10,7 +10,7 @@ SRC 	= 	lib/my/check_password.c \
 			lib/my/flags.c \
 			lib/my/get_shadow.c \
 			lib/my/my_strlen.c \
-			lib/my/termios_hide_password.c \
+			lib/my/hide_password.c \
 			lib/my/try_password.c \
 			lib/my/user.c \
 			lib/my/get_user.c
@@ -22,7 +22,7 @@ CC 		=	epiclang -g3 -Wextra
 BIN		= 	my_sudo
 
 all:
-		$(CC) -o $(BIN) my_sudo.c -lcrypt $(SRC)
+		$(CC) -o $(BIN) my_sudo.c -lcrypt $(SRC) -I include
 
 clean:
 		rm -f $(OBJ)
