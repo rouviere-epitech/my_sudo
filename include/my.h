@@ -16,15 +16,15 @@
     #include <fcntl.h>
     #include <sys/stat.h>
     #include <sys/types.h>
-void my_exec(char *arg0, char *arg1);
-int check_password(const char *password_hash, char **env);
+int my_exec(char *arg0, char *arg1);
+int check_password(const char *password_hash, const char **env);
 int usage(int argc, char *argv[]);
 char *open_shadow_file(void);
 int my_strlen(char const *str);
-char *termios_hide_password(char *buffer);
-int try_password(char *argv[], char **env);
-int user(int argc, char *argv[], char **env);
+char *hide_password(char *buffer);
+int try_password(char *argv[], char const **env);
+int user(char *argv[], char const **env);
 char *get_user_name(char *buffer);
 char *get_user_from_shadow(void);
-char *get_user(char **env);
+char *get_user(char const **env);
 #endif /* MY */
