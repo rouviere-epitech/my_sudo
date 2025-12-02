@@ -4,6 +4,8 @@
 ** File description:
 ** Task03 of day04
 */
+#include "my.h"
+
 int my_strlen(char const *str)
 {
     int size = 0;
