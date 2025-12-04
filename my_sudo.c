@@ -8,8 +8,11 @@
 
 int main(int argc, char *argv[], const char **env)
 {
-    if (argc <= 1)
+    if (argc <= 1) {
+        write(1, "usage: ./my_sudo -h\n", 20);
+        write(1, "usage: ./my_sudo [-ug] [command [args ...]]\n", 44);
         return 84;
+    }
     if (usage(argc, argv) == 1)
         return 0;
     if (user(argv, env) == 1)
