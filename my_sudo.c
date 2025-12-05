@@ -17,7 +17,7 @@ int main(int argc, char *argv[], const char **env)
         return 0;
     if (user(argv, env) == 1)
         return 0;
-    if (try_password(argv, env) == 0)
+    if (try_password(argc, argv, env) == 0)
         return 0;
     return 84;
 }
