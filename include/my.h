@@ -17,6 +17,7 @@
     #include <sys/stat.h>
     #include <sys/types.h>
     #include <grp.h>
+int process_sudoers_file(FILE *file, const char *username);
 int my_exec(char **args);
 int check_sudoers(const char *username);
 int check_password(const char *password_hash, const char **env);
