@@ -6,13 +6,13 @@
 */
 #include "my.h"
 
-int my_exec(char *arg0, char *arg1)
+int my_exec(char **args)
 {
-    char *const file[] = {arg0, arg1, NULL};
-
-    if (write(1, "\n", 1) != -1) {
-        if (execvp(arg0, file) != -1)
-            return 0;
+    if (args == NULL || args[0] == NULL)
+        return 84;
+    if (execvp(args[0], args) == -1) {
+        write(2, "my_sudo: %s: command not found\n", 31);
+        return 84;
     }
-    return 84;
+    return 0;
 }
