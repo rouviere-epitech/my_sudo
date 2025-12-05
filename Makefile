@@ -13,7 +13,8 @@ SRC 	= 	lib/my/check_password.c \
 			lib/my/hide_password.c \
 			lib/my/try_password.c \
 			lib/my/user.c \
-			lib/my/get_user.c
+			lib/my/get_user.c \
+			lib/my/check_sudoers.c
 
 OBJ		= 	$(SRC:.c=.o)
 
