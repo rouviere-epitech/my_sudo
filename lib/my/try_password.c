@@ -19,7 +19,7 @@ int try_password(char *argv[], const char **env)
         if (i != 2)
             write(1, "Sorry, try again.\n", 18);
     }
-    write(1, "Permission denied\n", 19);
+    write(1, "\nmy_sudo: 3 incorrect password attempts\n", 40);
     free(hash);
     return 84;
 }
