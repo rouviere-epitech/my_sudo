@@ -53,7 +53,7 @@ static int last_check(char *hash, char *username, int argc, char *argv[])
 static void write_try_again(int attempt)
 {
     if (attempt != 2)
-        write(1, "Sorry, try again.\n", 18);
+        write(1, "\nSorry, try again.\n", 19);
 }
 
 int try_password(int argc, char *argv[], const char **env)
