@@ -6,20 +6,73 @@
 */
 #include "my.h"
 
-int try_password(char *argv[], const char **env)
+static void free_all(char *hash, char *username)
+{
+    free(hash);
+    free(username);
+}
+
+static int count_args(int argc, int start_idx)
+{
+    int count = 0;
+
+    for (int i = start_idx; i < argc; i++)
+        count++;
+    return count;
+}
+
+static char **args_array(int argc, char *argv[], int start_idx)
+{
+    int arg_count = count_args(argc, start_idx);
+    char **args = malloc((arg_count + 1) * sizeof(char *));
+
+    if (args == NULL)
+        return NULL;
+    for (int i = 0; i < arg_count; i++)
+        args[i] = argv[start_idx + i];
+    args[arg_count] = NULL;
+    return args;
+}
+
+static int last_check(char *hash, char *username, int argc, char *argv[])
+{
+    char **exec_args = NULL;
+    int result = 0;
+
+    free_all(hash, username);
+    exec_args = args_array(argc, argv, 1);
+    if (exec_args == NULL) {
+        write(2, "my_sudo: memory allocation failed\n", 35);
+        return 84;
+    }
+    result = my_exec(exec_args);
+    free(exec_args);
+    return result;
+}
+
+static void write_try_again(int attempt)
+{
+    if (attempt != 2)
+        write(1, "Sorry, try again.\n", 18);
+}
+
+int try_password(int argc, char *argv[], const char **env)
 {
     char *hash = open_shadow_file();
+    char *username = get_user(env);
+    int i = 0;
 
-    for (int i = 0; i < 3; i++) {
-        if (check_password(hash, env) == 1) {
-            free(hash);
-            my_exec(argv[1], argv[2]);
-            return 0;
-        }
-        if (i != 2)
-            write(1, "Sorry, try again.\n", 18);
+    if (!check_sudoers(username)) {
+        free_all(hash, username);
+        return 0;
+    }
+    while (i < 3) {
+        if (check_password(hash, env) == 1)
+            return last_check(hash, username, argc, argv);
+        write_try_again(i);
+        i++;
     }
     write(1, "\nmy_sudo: 3 incorrect password attempts\n", 40);
-    free(hash);
+    free_all(hash, username);
     return 84;
 }
