@@ -14,11 +14,12 @@ SRC 	= 	lib/my/check_password.c \
 			lib/my/try_password.c \
 			lib/my/user.c \
 			lib/my/get_user.c \
-			lib/my/check_sudoers.c
+			lib/my/check_sudoers.c \
+			lib/my/check_user_group.c
 
 OBJ		= 	$(SRC:.c=.o)
 
-CC 		=	epiclang -g3 -Wextra
+CC 		=	epiclang -g3 -Wall -Wextra
 
 BIN		= 	my_sudo
 
