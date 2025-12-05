@@ -8,6 +8,7 @@
 
 int my_exec(char **args)
 {
+    write(1, "\n", 1);
     if (args == NULL || args[0] == NULL)
         return 84;
     if (execvp(args[0], args) == -1) {
