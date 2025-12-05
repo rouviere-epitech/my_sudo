@@ -8,12 +8,13 @@
 
 char *get_user(const char **env)
 {
-    int taille = my_strlen(env[14]) - 10;
-    char *mao = malloc(taille + 1 * sizeof(char));
-
-    for (int i = 0; i != taille; i++) {
-        mao[i] = env[14][i + 10];
+    for (int i = 0; env[i] != NULL; i++) {
+        if (strncmp(env[i], "SUDO_USER=", 10) == 0)
+            return strdup(env[i] + 10);
+        if (strncmp(env[i], "USER=", 5) == 0)
+            return strdup(env[i] + 5);
+        if (strncmp(env[i], "LOGNAME=", 8) == 0)
+            return strdup(env[i] + 8);
     }
-    mao[taille] = '\0';
-    return mao;
+    return NULL;
 }
