@@ -27,7 +27,5 @@ int my_strlen(char const *str);
 char *hide_password(char *buffer);
 int try_password(int argc, char *argv[], const char **env);
 int user(char *argv[], char const **env);
-char *get_user_name(char *buffer);
-char *get_user_from_shadow(void);
 char *get_user(char const **env);
 #endif /* MY */
